@@ -23,6 +23,9 @@
 - **Architect Agent** – Breaks down the plan into specific engineering tasks with explicit context for each file.
 - **Coder Agent** – Implements each task, writes directly into files, and uses available tools like a real developer.
 
+<div style="text-align: center;">
+    <img src="resources/img.png" alt="Coder Agent Architecture" width="90%"/>
+</div>
 
 
 ## 🚀 Getting Started
