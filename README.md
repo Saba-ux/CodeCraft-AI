@@ -71,3 +71,33 @@ Issues and pull requests are welcome. If you run into a bug or have an idea for 
 ##  License
 
 No license has been specified for this project yet.
+
+
+## REST API (FastAPI)
+
+CodeCraft AI also runs as a REST API. Each request generates into its own folder, and every run is stored in a SQLite database.
+
+```bash
+uv sync
+uv run uvicorn api.main:app --reload
+```
+
+Interactive docs: http://127.0.0.1:8000/docs
+
+| Method | Endpoint | What it does |
+|---|---|---|
+| POST | `/projects` | Start a generation run (`{"prompt": "..."}`); returns its id |
+| GET | `/projects` | List runs, newest first (`?status=done&limit=20`) |
+| GET | `/projects/{id}` | Status, plan, files and error for one run |
+| GET | `/projects/{id}/files/{path}` | Content of one generated file |
+| GET | `/projects/{id}/download` | Generated project as a ZIP |
+| GET | `/stats` | Total runs, success and failure counts, average duration |
+| GET | `/health` | Health check |
+
+### Tests
+
+The tests replace the LLM with a fake one, so they run the full LangGraph pipeline without a Groq key.
+
+```bash
+uv run pytest
+```
