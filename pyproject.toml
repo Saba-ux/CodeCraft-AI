@@ -1,7 +1,7 @@
 [project]
 name = "CodeCraft_AI"
 version = "0.1.0"
-description = "Add your description here"
+description = "Multi-agent LangGraph app that turns a plain-English idea into a complete project"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -14,4 +14,15 @@ dependencies = [
     "pydantic>=2.11.7",
     "python-dotenv>=1.1.1",
     "streamlit>=1.48.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

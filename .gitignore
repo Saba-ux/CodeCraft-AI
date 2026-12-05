@@ -9,3 +9,10 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Runtime data from the API
+data/
+runs/
+
+# macOS
+.DS_Store
