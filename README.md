@@ -101,3 +101,19 @@ The tests replace the LLM with a fake one, so they run the full LangGraph pipeli
 ```bash
 uv run pytest
 ```
+
+
+## Run with Docker
+
+One image runs both the API and the Streamlit app. Put your `GROQ_API_KEY` in `.env` first.
+
+```bash
+docker compose up --build
+```
+
+- API and docs: http://localhost:8000/docs
+- Streamlit app: http://localhost:8501
+
+Run history (SQLite) and generated projects are kept in Docker volumes, so they survive restarts. Stop with `docker compose down`.
+
+GitHub Actions runs the tests and builds the Docker image on every push and pull request.

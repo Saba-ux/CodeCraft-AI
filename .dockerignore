@@ -1,0 +1,15 @@
+.venv
+.env
+.git
+.idea
+.jbeval
+.devcontainer
+.pytest_cache
+__pycache__
+*.pyc
+.DS_Store
+data
+runs
+generated_project
+resources
+tests
