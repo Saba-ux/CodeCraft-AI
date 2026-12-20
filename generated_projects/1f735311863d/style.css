@@ -1,0 +1,124 @@
+/* Root variables for easy theming */
+:root {
+    --calc-bg: #f9f9f9;
+    --calc-border-radius: 10px;
+    --calc-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --display-bg: #222;
+    --display-color: #fff;
+    --display-border: #444;
+    --button-bg: #e0e0e0;
+    --button-color: #000;
+    --operator-bg: #ff9500;
+    --operator-color: #fff;
+    --clear-bg: #ff3b30;
+    --clear-color: #fff;
+    --button-hover-bg: #d5d5d5;
+    --operator-hover-bg: #e68a00;
+    --clear-hover-bg: #e02e24;
+}
+
+/* Calculator container */
+.calculator {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: var(--calc-bg);
+    border-radius: var(--calc-border-radius);
+    box-shadow: var(--calc-shadow);
+}
+
+/* Display */
+#calculator-display {
+    height: 60px;
+    padding: 0.5rem 0.75rem;
+    background: var(--display-bg);
+    color: var(--display-color);
+    border: 1px solid var(--display-border);
+    border-radius: 5px;
+    font-size: 2rem;
+    text-align: right;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Buttons grid */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+/* General button style */
+.calc-button {
+    width: 100%;
+    height: 60px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    background: var(--button-bg);
+    color: var(--button-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+/* Hover & active states */
+.calc-button:hover {
+    background: var(--button-hover-bg);
+}
+.calc-button:active {
+    transform: scale(0.95);
+}
+
+/* Operator button */
+.operator {
+    background: var(--operator-bg);
+    color: var(--operator-color);
+}
+.operator:hover {
+    background: var(--operator-hover-bg);
+}
+
+/* Clear button */
+.clear {
+    background: var(--clear-bg);
+    color: var(--clear-color);
+}
+.clear:hover {
+    background: var(--clear-hover-bg);
+}
+
+/* Focus outline for accessibility */
+.calc-button:focus-visible {
+    outline: 2px solid #0066ff;
+    outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .calculator {
+        max-width: 100%;
+        margin: 1rem;
+        padding: 0.75rem;
+    }
+    #calculator-display {
+        height: 50px;
+        font-size: 1.5rem;
+        padding: 0.4rem 0.6rem;
+    }
+    .calc-button {
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    .buttons-grid {
+        gap: 0.4rem;
+    }
+}
