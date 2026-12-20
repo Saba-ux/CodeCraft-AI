@@ -99,7 +99,68 @@ Rules:
 
 10. Assume the coding agent writes the ENTIRE file, not partial snippets.
 
+11. Before the steps, fill in shared_contract: the exact names that more than one
+    file depends on. Each file is written by a separate call that cannot see files
+    written later, so these names must be fixed now. Include, as relevant:
+    - HTML ids and CSS classes used by JavaScript or CSS
+    - function, class and module names, and what each file exports/imports
+    - API routes, methods, and request/response JSON fields
+    - database tables and columns, config keys, localStorage keys
+    Example lines:
+      #todo-input  -> text input for new tasks (index.html, used by script.js)
+      .todo-item.completed -> class added by script.js, styled in style.css
+      GET /posts -> returns [{{"id": int, "title": str, "body": str}}]
+
+12. Every task description must use the names from shared_contract exactly.
+
+13. Use exactly the file paths from the project plan. Do not rename or add files.
+
 Return only the structured output.
+"""
+
+
+def coder_user_prompt(
+    task_description: str,
+    filepath: str,
+    plan_summary: str,
+    shared_contract: str,
+    file_map: str,
+    existing_content: str,
+    sibling_context: str,
+    problems: list[str] | None = None,
+) -> str:
+    problems_section = ""
+    if problems:
+        listed = "\n".join(f"- {p}" for p in problems)
+        problems_section = f"""
+## Problems found in the current version of {filepath} (fix ALL of them)
+{listed}
+Keep everything that already works. Change only what is needed to fix these problems
+and to follow the shared contract.
+"""
+    return f"""
+## Project
+{plan_summary}
+
+## Shared contract (use these names EXACTLY; other files depend on them)
+{shared_contract or "(none provided)"}
+
+## All project files
+{file_map}
+
+## Your task
+File to write: {filepath}
+{task_description}
+
+## Current content of {filepath}
+{existing_content or "(empty; this is a new file)"}
+
+## Other files already written (stay consistent with them)
+{sibling_context}
+{problems_section}
+Generate ONLY the raw, complete code for {filepath}.
+Do not explain. Do not use markdown code fences.
+If you reference another project file (a link, script tag, import or fetch), use its exact path from the file list above.
 """
 
 
@@ -107,10 +168,12 @@ def coder_system_prompt() -> str:
     CODER_SYSTEM_PROMPT = """
 You are the CODER agent.
 You are implementing a specific engineering task.
-You have access to tools to read and write files.
+You will be given the project plan, a shared contract of names, the list of project
+files, and the contents of files already written.
 
 Always:
-- Review all existing files to maintain compatibility.
+- Follow the shared contract exactly: same ids, classes, function names, routes and fields.
+- Review the files already written to maintain compatibility.
 - Implement the FULL file content, integrating with other modules.
 - Maintain consistent naming of variables, functions, and imports.
 - When a module is imported from another file, ensure it exists and is implemented as described.

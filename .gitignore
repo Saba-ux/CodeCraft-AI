@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .env
+# Generated output (one folder per Streamlit session)
+generated_projects/

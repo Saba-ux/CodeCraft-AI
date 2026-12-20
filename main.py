@@ -3,6 +3,7 @@ import sys
 import traceback
 
 from agent.graph import agent
+from agent.tools import get_project_root
 
 
 def main():
@@ -18,7 +19,16 @@ def main():
             {"user_prompt": user_prompt},
             {"recursion_limit": args.recursion_limit}
         )
-        print("Final State:", result)
+        plan = result["plan"]
+        print(f"\nGenerated '{plan.name}' in {get_project_root()}")
+        for f in plan.files:
+            print(f"  - {f.path}")
+        problems = result.get("problems") or {}
+        if problems:
+            print("\nThe reviewer still found problems:")
+            for path, items in problems.items():
+                for item in items:
+                    print(f"  - {path}: {item}")
     except KeyboardInterrupt:
         print("\nOperation cancelled by user.")
         sys.exit(0)
