@@ -27,14 +27,14 @@
 
 
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
 - Make sure you have `uv` installed, follow the instructions [here](https://github.com/astral-sh/uv) to install it.
 - Ensure that you have created a Groq account and have your API key ready. Create an API key [here](https://console.groq.com/keys).
 
-### ⚙️ Installation and Startup
+###  Installation and Startup
 
 - Install the dependencies (this also creates `.venv`): `uv sync`, then activate it with `source .venv/bin/activate`
 - Create a `.env` file in the project root and add your Groq API key:
@@ -64,11 +64,11 @@ python main.py
 - Create a simple calculator web application.
 - Create a simple blog API in FastAPI with a SQLite database.
 
-## 📸 Example Output
+##  Example Output
 
 Prompt: *"Build a Calculator."* The complete generated project is in [`examples/calculator/`](examples/calculator/), exactly as CodeCraft AI produced it.
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 app.py               Streamlit web UI (progress, file explorer, live preview, ZIP download)
@@ -83,7 +83,7 @@ agent/
 tests/               pytest tests (no API key or network needed)
 ```
 
-## 🧪 Running Tests
+##  Running Tests
 
 The tests replace the LLM with a fake one, so they run offline and cost nothing:
 
