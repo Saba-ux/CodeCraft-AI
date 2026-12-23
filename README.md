@@ -36,8 +36,7 @@
 
 ### ⚙️ Installation and Startup
 
-- Create a virtual environment using: `uv venv` and activate it using `source .venv/bin/activate`
-- Install the dependencies using: `uv pip install -r pyproject.toml`
+- Install the dependencies (this also creates `.venv`): `uv sync`, then activate it with `source .venv/bin/activate`
 - Create a `.env` file in the project root and add your Groq API key:
   ```
   GROQ_API_KEY=your_groq_api_key_here
@@ -64,6 +63,10 @@ python main.py
 - Build a modern responsive Todo application using HTML, CSS and JavaScript.
 - Create a simple calculator web application.
 - Create a simple blog API in FastAPI with a SQLite database.
+
+## 📸 Example Output
+
+Prompt: *"Build a Calculator."* The complete generated project is in [`examples/calculator/`](examples/calculator/), exactly as CodeCraft AI produced it.
 
 ## 🗂️ Project Structure
 

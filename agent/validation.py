@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
-# 1. Cleaning the coder's reply (issue 8)
+# 1. Cleaning the coder's reply
 # ---------------------------------------------------------------------------
 
 # A whole reply wrapped in one fence: ```lang ... ```  (greedy, so inner fences survive)
@@ -56,7 +56,7 @@ def clean_code_output(text: str, filepath: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 2. Making the architect's file names match the planner's (issue 10)
+# 2. Making the architect's file names match the planner's
 # ---------------------------------------------------------------------------
 
 def align_steps_with_plan(plan: Plan, task_plan: TaskPlan) -> TaskPlan:
@@ -102,7 +102,7 @@ def align_steps_with_plan(plan: Plan, task_plan: TaskPlan) -> TaskPlan:
 
 
 # ---------------------------------------------------------------------------
-# 3. Reviewing the generated project (issue 9)
+# 3. Reviewing the generated project
 # ---------------------------------------------------------------------------
 
 _HTML_ID = re.compile(r"""\bid\s*=\s*["']([^"']+)["']""")

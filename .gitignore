@@ -18,4 +18,4 @@ wheels/
 .vscode/
 
 # Generated output (one folder per Streamlit session)
-generated_projects/
+#generated_projects/
